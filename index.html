@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Silent School</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="menuMode">
+<div id="screen">
+  <canvas id="c"></canvas>
+  <div id="vig"></div>
+  <canvas id="grain" width="160" height="90"></canvas>
+  <div id="hideOv"></div>
+  <div id="eyesF"></div>
+  <div id="redF"></div>
+  <div id="fadeBlk"></div>
+  <div class="br" id="brTL"></div><div class="br" id="brTR"></div><div class="br" id="brBL"></div><div class="br" id="brBR"></div>
+  <div class="hud" id="hTL"><div>PLAY &#9654;</div><div id="rc"><span id="dot"></span>REC</div></div>
+  <div class="hud" id="hTR"><div>VHS</div><div id="st1"></div><div id="st2"></div></div>
+  <div class="hud" id="hBL"><div id="tm">AM 1:00</div><div id="dt">OCT.31 2026</div></div>
+  <div class="hud" id="prompt"></div>
+  <div id="note"></div>
+  <div id="caption"></div>
+  <div id="capHint"></div>
+  <div id="joy" class="ctl"><div id="knob"></div></div>
+  <div id="bAct" class="ctl btn">ACTION</div>
+  <div id="bLight" class="ctl btn">LIGHT</div>
+  <div id="bRun" class="ctl btn">RUN</div>
+  <div id="bJour" class="ctl btn">NOTA</div>
+  <button id="bHome" class="ctl"></button>
+  <div id="bExit" class="ctl btn">KELUAR</div>
+  <div id="bBreath" class="ctl btn">TAHAN<br>NAFAS</div>
+  <div id="breathHud"></div>
+  <div id="lockHud"></div>
+  <div id="cross"></div>
+  <div id="hotbar" class="ctl"><div id="hb0" class="hb">—</div><div id="hb1" class="hb">—</div></div>
+  <div id="hbActs" class="ctl"><button id="bPlace">LETAK</button><button id="bThrow">BALING</button></div>
+
+  <div id="menu" class="ov show">
+    <div id="topbar">
+      <div id="prof"><div id="pfpBox" class="pfp" onclick="openProf()"></div><div><div id="pNameT"></div><div id="pStatT"></div></div></div>
+      <div id="hub"><button class="hubb" id="hbHome" title="Home"></button><button class="hubb" id="bSet" title="Setting"></button><button class="hubb" id="bUpg" title="Upgrade"></button><button class="hubb" id="hbSkin" title="Skin"></button><button class="hubb" id="hbMisi" title="Misi"></button></div>
+    </div>
+    <div id="mainL">
+      <h1 id="title">SILENT SCHOOL</h1>
+      <div id="sub"></div>
+      <div id="diffTabs"><button class="dt" id="dtGhost"></button><button class="dt" id="dtNorm"></button><button class="dt" id="dtHard"></button><button class="dt" id="dtNight"></button></div>
+      <div id="diffDesc"></div>
+      <button id="bStart"></button>
+    </div>
+  </div>
+  <div id="pProf" class="panel"><div class="box"><h2 id="tProf"></h2><div id="pfpList" class="pfpRow"></div><input id="inName" maxlength="14"><div id="profStat"></div><button id="bProfBack"></button></div></div>
+  <div id="pSkin" class="panel"><div class="box skinBox"><button id="bSkinX" class="xbtn">X</button><h2 id="tSkin"></h2>
+    <div class="skinBody">
+      <div class="skinLeft"><div class="mbRow"><button class="mb" id="mbPup"></button><button class="mb" id="mbPl"></button></div><canvas id="skCanvas"></canvas></div>
+      <div class="skinRight"><div id="skPupT"></div><div id="skPup" class="swRow"></div><div id="skPlT"></div><div id="skPl" class="swRow"></div></div>
+    </div></div></div>
+  <div id="pMisi" class="panel"><div class="box"><h2 id="tMisi"></h2><div id="misiBlk"></div><div id="misiList"></div><button id="bMisiBack"></button></div></div>
+  <div id="tapHint"></div>
+  <div id="synop" class="ov"><div class="box"><h2 id="synH"></h2><div id="synBody"></div><button id="bSynGo"></button></div></div>
+  <div id="upg" class="ov"><div class="box" style="max-width:min(90vw,640px)"><h2 id="upgTitle"></h2><div id="upgCoins"></div><div id="upgList"></div><button id="bUpgBack"></button></div></div>
+
+  <div id="settings" class="ov">
+    <h1 id="setTitle" style="font-size:clamp(32px,8vh,64px);margin:0 0 .2em">Setting</h1>
+    <div class="row"><span id="lLang">Bahasa</span><br><select id="lang"><option value="en" selected>English</option><option value="ms">Bahasa Melayu</option></select></div>
+    <div class="row"><span id="lVol">Bunyi</span><br><input id="vol" type="range" min="0" max="1" step="0.05" value="0.8"></div>
+    <div class="row"><span id="lSens">Sensibility</span><br><input id="sens" type="range" min="0.3" max="2" step="0.1" value="1"></div>
+    <div class="row"><span id="lQual">Kualiti</span><br><select id="qual"><option value="2">Tinggi</option><option value="1" selected>Sederhana</option><option value="0">Rendah</option></select></div>
+    <div class="row"><span id="lBright">Kecerahan</span><br><input id="bright" type="range" min="0.5" max="1.6" step="0.05" value="1"></div>
+    <div class="row"><span id="lFx">Kesan skrin</span><br><select id="fx"><option value="1" selected>Hidup</option><option value="0">Mati</option></select></div>
+    <div id="pauseBtns" class="pauseRow" style="display:none"><button id="bResume"></button><button id="bBackHome"></button></div>
+    <button id="bBack">Kembali</button>
+  </div>
+  <div id="diff" class="ov"><div id="diffBoard"><div class="eraser"></div>
+    <h2 id="diffTitle">Kesukaran</h2>
+    <button class="opt" id="bDiffGhost"><span id="dGhostT"></span><small id="dGhostS"></small></button>
+    <button class="opt" id="bDiffNormal"><span id="dNormT"></span><small id="dNormS"></small></button>
+    <button class="opt" id="bDiffBack" style="font-size:clamp(14px,3.4vh,22px);border-style:solid;opacity:.85"></button>
+  </div></div>
+  <div id="warn" class="ov"><pre id="warnTxt"></pre><button id="bGo">Teruskan</button></div>
+  <div id="endOv" class="ov"><pre id="endTxt"></pre><button id="bRetry">Cuba Lagi</button><button id="bMenu">Menu</button></div>
+
+  <div id="pKey" class="panel"><div class="box"><div id="kpTitle"></div><div id="kpDisp">----</div><div id="kpGrid"></div><div><button id="kpOk">OK</button><button id="kpX">X</button></div></div></div>
+  <div id="pDial" class="panel"><div class="box"><div id="dlTitle"></div><div id="dlRow"></div><div><button id="dlOk">OK</button><button id="dlX">X</button></div></div></div>
+  <div id="pRid" class="panel"><div class="box"><div id="ridQ"></div><div id="ridO"></div><button id="ridX">X</button></div></div>
+  <div id="pOS" class="panel"><div id="osMon"><div id="osScr">
+    <div id="osDesk"><div class="ico" id="icoExp"><div class="ficon"></div>File Explorer</div><div class="ico dis"><div class="ficon bin"></div>Recycle Bin</div><div class="ico dis"><div class="ficon note"></div>Notepad</div></div>
+    <div id="osWin"><div id="osTitle"><span id="osTT"></span><b id="osClose" style="cursor:pointer">×</b></div><div id="osBody"></div><div id="osNav"></div></div>
+    <div id="osBar"><span>Mula ▸</span><span id="osClock">1:00 AM</span></div>
+  </div><button id="osX" style="margin-top:6px">X</button></div></div>
+  <div id="pJour" class="panel"><div class="box"><div id="jBody"></div><button id="jX">X</button></div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="audio-menu.js"></script>
+<script src="audio-game.js"></script>
+<script src="models-data.js"></script>
+<script src="models.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

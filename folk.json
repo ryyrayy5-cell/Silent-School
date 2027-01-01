@@ -1,0 +1,11 @@
+{
+  "name": "folk",
+  "shine": 6,
+  "parts": [
+    {"id": "body", "type": "ell", "r": [0.2,0.62,0.2], "p": [0,0.6,0], "color": "body"},
+    {"id": "head", "type": "ell", "r": [0.16,0.16,0.16], "p": [0,1.38,0], "color": "head"},
+    {"id": "arm", "type": "group", "arm": "R", "p": [0.2,1.2,0], "children": [
+       {"id": "armBone", "type": "ell", "r": [0.04,0.36,0.04], "p": [0,-0.35,0], "color": "arm"}
+    ]}
+  ]
+}

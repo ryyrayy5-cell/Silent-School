@@ -1,0 +1,41 @@
+{
+  "name": "player",
+  "shine": 14,
+  "parts": [
+    {"id": "torso", "type": "lathe", "color": "shirt",
+     "points": [[0.001,0.78],[0.19,0.8],[0.22,0.95],[0.2,1.1],[0.17,1.25],[0.2,1.38],[0.13,1.5],[0.001,1.5]]},
+    {"id": "hip", "type": "ell", "r": [0.2,0.1,0.14], "p": [0,0.8,0], "color": "pants"},
+    {"id": "thighL", "type": "ell", "r": [0.09,0.36,0.09], "p": [-0.12,0.6,0], "color": "pants"},
+    {"id": "calfL", "type": "ell", "r": [0.075,0.34,0.075], "p": [-0.12,0.2,0], "color": "pants"},
+    {"id": "footL", "type": "ell", "r": [0.1,0.05,0.16], "p": [-0.12,0.04,0.06], "color": "dark"},
+    {"id": "thighR", "type": "ell", "r": [0.09,0.36,0.09], "p": [0.12,0.6,0], "color": "pants"},
+    {"id": "calfR", "type": "ell", "r": [0.075,0.34,0.075], "p": [0.12,0.2,0], "color": "pants"},
+    {"id": "footR", "type": "ell", "r": [0.1,0.05,0.16], "p": [0.12,0.04,0.06], "color": "dark"},
+    {"id": "neck", "type": "ell", "r": [0.07,0.07,0.07], "p": [0,1.52,0], "color": "skin"},
+    {"id": "head", "type": "ell", "r": [0.16,0.18,0.155], "p": [0,1.66,0], "color": "skin"},
+    {"id": "hairTop", "type": "ell", "r": [0.18,0.17,0.18], "p": [0,1.72,-0.01], "color": "hair"},
+    {"id": "hairBack", "type": "ell", "r": [0.17,0.14,0.12], "p": [0,1.62,-0.1], "color": "hair"},
+    {"id": "eyeL", "type": "ell", "r": [0.022,0.022,0.022], "p": [-0.055,1.67,0.145], "color": "eye"},
+    {"id": "eyeR", "type": "ell", "r": [0.022,0.022,0.022], "p": [0.055,1.67,0.145], "color": "eye"},
+    {"id": "browL", "type": "ell", "r": [0.03,0.007,0.008], "p": [-0.055,1.73,0.14], "color": "dark"},
+    {"id": "browR", "type": "ell", "r": [0.03,0.007,0.008], "p": [0.055,1.73,0.14], "color": "dark"},
+    {"id": "mouth", "type": "ell", "r": [0.035,0.007,0.01], "p": [0,1.6,0.155], "color": "dark"},
+    {"id": "nose", "type": "ell", "r": [0.02,0.022,0.02], "p": [0,1.645,0.165], "color": "skin"},
+    {"id": "armL", "type": "group", "arm": "L", "p": [-0.3,1.42,0], "children": [
+       {"id": "shoulderL", "type": "ell", "r": [0.085,0.085,0.085], "p": [0,0,0], "color": "shirt"},
+       {"id": "upperL", "type": "ell", "r": [0.065,0.25,0.065], "p": [0,-0.25,0], "color": "shirt"},
+       {"id": "elbowL", "type": "group", "p": [0,-0.5,0], "children": [
+          {"id": "forearmL", "type": "ell", "r": [0.058,0.23,0.058], "p": [0,-0.23,0], "color": "shirt"},
+          {"id": "handL", "type": "ell", "r": [0.065,0.08,0.05], "p": [0,-0.5,0], "color": "skin"}
+       ]}
+    ]},
+    {"id": "armR", "type": "group", "arm": "R", "p": [0.3,1.42,0], "children": [
+       {"id": "shoulderR", "type": "ell", "r": [0.085,0.085,0.085], "p": [0,0,0], "color": "shirt"},
+       {"id": "upperR", "type": "ell", "r": [0.065,0.25,0.065], "p": [0,-0.25,0], "color": "shirt"},
+       {"id": "elbowR", "type": "group", "p": [0,-0.5,0], "children": [
+          {"id": "forearmR", "type": "ell", "r": [0.058,0.23,0.058], "p": [0,-0.23,0], "color": "shirt"},
+          {"id": "handR", "type": "ell", "r": [0.065,0.08,0.05], "p": [0,-0.5,0], "color": "skin"}
+       ]}
+    ]}
+  ]
+}
